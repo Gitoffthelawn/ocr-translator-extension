@@ -71,13 +71,13 @@ async function initOptions(): Promise<void> {
   localizeMarkedElements();
   const settings = await settingsRepository.get();
   // The settings this page last loaded or saved.
-  let shownSettings = JSON.stringify(settings);
+  let shownSettings = settingsKey(settings);
   // The popup or a page panel may change settings while this page is open.
   // Reload then, so the form shows them and a save here doesn't undo them.
   watchSettings(() => {
     void queueSave(async () => {
       const current = await settingsRepository.get().catch(() => undefined);
-      if (current && JSON.stringify(current) !== shownSettings) {
+      if (current && settingsKey(current) !== shownSettings) {
         location.reload();
       }
     });
@@ -343,7 +343,7 @@ async function initOptions(): Promise<void> {
           },
         };
         await settingsRepository.set(nextSettings);
-        shownSettings = JSON.stringify(nextSettings);
+        shownSettings = settingsKey(nextSettings);
       });
       showStatus(t("commonSaved"));
     } catch (error) {
@@ -419,6 +419,18 @@ async function initOptions(): Promise<void> {
   elements.llmTestConnectionButton.addEventListener("click", () => {
     void testConnection(elements);
   });
+}
+
+// Settings as text for comparing. Keys are sorted because Chrome's storage
+// returns them in a different order than they were saved in.
+function settingsKey(settings: Settings): string {
+  return JSON.stringify(settings, (_key, value: unknown) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(
+          Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)),
+        )
+      : value,
+  );
 }
 
 function queueSave(save: () => Promise<void>): Promise<void> {
