@@ -866,6 +866,14 @@
   font-weight: 600;
 }
 
+.ocr-translate-popup-langpill-message {
+  padding: 7px 10px;
+  color: var(--ocr-ink-subtle);
+  font-family: var(--ocr-font);
+  font-size: var(--ocr-size-ui);
+  line-height: var(--ocr-leading-ui);
+}
+
 .ocr-translate-popup-langpill-item.has-icon {
   display: flex;
   align-items: center;

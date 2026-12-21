@@ -519,6 +519,12 @@ select:focus-visible {
   font-weight: 600;
 }
 
+.ocr-translate-popup-langpill-message {
+  padding: 7px 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .ocr-translate-popup-langpill-item.has-icon {
   display: flex;
   gap: 9px;
@@ -629,7 +635,13 @@ select:focus-visible {
   display: block;
 }
 
+.llm-model-field {
+  display: grid;
+  gap: 6px;
+}
+
 .llm-model-row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
@@ -640,41 +652,50 @@ select:focus-visible {
   min-height: 38px;
 }
 
-.llm-models-status {
+/* The list spans the whole row, because model names can be long. */
+.llm-model-row .ocr-translate-popup-langpill {
+  position: static;
+}
+
+.llm-model-name,
+.llm-model-row .ocr-translate-popup-langpill-item {
   min-width: 0;
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: right;
+  text-align: left;
   overflow-wrap: anywhere;
 }
 
-.llm-models-status.is-error {
-  color: var(--danger);
+.llm-models-status:empty {
+  display: none;
 }
 
-.llm-models-status.is-success {
-  color: var(--success);
+.llm-connection-status {
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
 }
 
-.llm-models-status.is-success::before {
-  content: "✓ ";
-}
-
+.llm-models-status,
+.llm-connection-status,
 .deepl-key-status {
   color: var(--muted);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
 
+.llm-models-status.is-error,
+.llm-connection-status.is-error,
 .deepl-key-status.is-error {
   color: var(--danger);
 }
 
+.llm-models-status.is-success,
+.llm-connection-status.is-success,
 .deepl-key-status.is-success {
   color: var(--success);
 }
 
+.llm-models-status.is-success::before,
+.llm-connection-status.is-success::before,
 .deepl-key-status.is-success::before {
   content: "✓ ";
 }

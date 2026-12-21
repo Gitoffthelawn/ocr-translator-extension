@@ -771,6 +771,24 @@ describe("fetchAvailableModels", () => {
     expect(requests[0].headers.Authorization).toBeUndefined();
   });
 
+  it("hides batch-only copies of listed models", async () => {
+    const { fetchImpl } = modelsFetchMock({
+      data: [
+        { id: "maker/small" },
+        { id: "maker/small:batch" },
+        { id: "maker/large-batch" },
+        { id: "maker/large" },
+        { id: "maker/large:free" },
+        // No normal copy, so this is the model's own name.
+        { id: "local-batch" },
+      ],
+    });
+
+    expect(
+      await fetchAvailableModels({ baseUrl: "http://x/v1", fetchImpl }),
+    ).toEqual(["local-batch", "maker/large", "maker/large:free", "maker/small"]);
+  });
+
   it("surfaces the API's error message on an HTTP failure", async () => {
     const { fetchImpl } = modelsFetchMock(
       { error: { message: "Invalid API key" } },

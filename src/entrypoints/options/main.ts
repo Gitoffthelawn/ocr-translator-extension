@@ -18,6 +18,7 @@ import {
   type LanguagePill,
 } from "@/entrypoints/content/language-picker";
 import { replaceSelectWithOptionPicker } from "@/entrypoints/content/option-picker";
+import { mountModelPicker } from "./model-picker";
 import {
   createSettingsRepository,
   getDefaultOverlayMode,
@@ -413,8 +414,12 @@ async function initOptions(): Promise<void> {
       void saveSettings();
     });
   }
+  const refreshModelPicker = mountModelPicker({
+    select: elements.llmModelSelect,
+    label: elements.llmModelLabel,
+  });
   elements.llmFetchModelsButton.addEventListener("click", () => {
-    void loadLlmModels(elements);
+    void loadLlmModels(elements).then(refreshModelPicker);
   });
   elements.llmTestConnectionButton.addEventListener("click", () => {
     void testConnection(elements);
@@ -477,6 +482,7 @@ function mountSearchableLanguageSelect(args: {
 // Ask the endpoint for its model list and turn the model dropdown into real
 // choices. Reads the URL/key inputs live, so it works before they are saved.
 async function loadLlmModels(elements: OptionsElements): Promise<void> {
+  elements.llmModelsStatus.classList.remove("is-error", "is-success");
   const baseUrl = elements.llmBaseUrlInput.value.trim();
   if (!baseUrl) {
     elements.llmModelsStatus.textContent = t("optionsSetEndpointFirst");
@@ -486,7 +492,6 @@ async function loadLlmModels(elements: OptionsElements): Promise<void> {
 
   elements.llmFetchModelsButton.disabled = true;
   elements.llmModelsStatus.textContent = t("optionsFetchingModels");
-  elements.llmModelsStatus.classList.remove("is-error", "is-success");
   try {
     const models = await fetchAvailableModels({
       baseUrl,
@@ -520,8 +525,8 @@ async function testConnection(elements: OptionsElements): Promise<void> {
   const llm = readLlmSettings(new FormData(elements.form));
 
   elements.llmTestConnectionButton.disabled = true;
-  elements.llmModelsStatus.textContent = t("optionsTestingConnection");
-  elements.llmModelsStatus.classList.remove("is-error", "is-success");
+  elements.llmConnectionStatus.textContent = t("optionsTestingConnection");
+  elements.llmConnectionStatus.classList.remove("is-error", "is-success");
   try {
     await testLlmConnection({
       baseUrl: llm.baseUrl ?? "",
@@ -531,12 +536,12 @@ async function testConnection(elements: OptionsElements): Promise<void> {
       disableThinking: llm.disableThinking,
       timeoutMs: llm.timeoutMs,
     });
-    elements.llmModelsStatus.textContent = t("commonConnected");
-    elements.llmModelsStatus.classList.add("is-success");
+    elements.llmConnectionStatus.textContent = t("commonConnected");
+    elements.llmConnectionStatus.classList.add("is-success");
   } catch (error) {
-    elements.llmModelsStatus.textContent =
+    elements.llmConnectionStatus.textContent =
       error instanceof Error ? error.message : String(error);
-    elements.llmModelsStatus.classList.add("is-error");
+    elements.llmConnectionStatus.classList.add("is-error");
   } finally {
     elements.llmTestConnectionButton.disabled = false;
   }
@@ -869,10 +874,12 @@ function getOptionsElements(): {
   llmUrlError: HTMLElement;
   llmApiKeyInput: HTMLInputElement;
   llmApiKeyToggle: HTMLButtonElement;
+  llmModelLabel: HTMLElement;
   llmModelSelect: HTMLSelectElement;
   llmFetchModelsButton: HTMLButtonElement;
   llmTestConnectionButton: HTMLButtonElement;
   llmModelsStatus: HTMLElement;
+  llmConnectionStatus: HTMLElement;
   llmDisableThinkingInput: HTMLInputElement;
   llmTimeoutInput: HTMLInputElement;
 } {
@@ -947,6 +954,7 @@ function getOptionsElements(): {
   const llmApiKeyToggle = app.querySelector<HTMLButtonElement>(
     ".llm-api-key-toggle",
   );
+  const llmModelLabel = app.querySelector<HTMLElement>("#llm-model-label");
   const llmModelSelect = app.querySelector<HTMLSelectElement>(
     "select[name='llmModel']",
   );
@@ -957,6 +965,9 @@ function getOptionsElements(): {
     ".llm-test-connection",
   );
   const llmModelsStatus = app.querySelector<HTMLElement>(".llm-models-status");
+  const llmConnectionStatus = app.querySelector<HTMLElement>(
+    ".llm-connection-status",
+  );
   const llmDisableThinkingInput = app.querySelector<HTMLInputElement>(
     "input[name='llmDisableThinking']",
   );
@@ -996,10 +1007,12 @@ function getOptionsElements(): {
     !llmUrlError ||
     !llmApiKeyInput ||
     !llmApiKeyToggle ||
+    !llmModelLabel ||
     !llmModelSelect ||
     !llmFetchModelsButton ||
     !llmTestConnectionButton ||
     !llmModelsStatus ||
+    !llmConnectionStatus ||
     !llmDisableThinkingInput ||
     !llmTimeoutInput
   ) {
@@ -1038,10 +1051,12 @@ function getOptionsElements(): {
     llmUrlError,
     llmApiKeyInput,
     llmApiKeyToggle,
+    llmModelLabel,
     llmModelSelect,
     llmFetchModelsButton,
     llmTestConnectionButton,
     llmModelsStatus,
+    llmConnectionStatus,
     llmDisableThinkingInput,
     llmTimeoutInput,
   };

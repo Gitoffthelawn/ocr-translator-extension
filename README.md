@@ -160,7 +160,7 @@ The **LLM** translation provider works with any server that has an OpenAI-compat
 2. In the extension settings, set **Translation provider** to **LLM**.
 3. Enter the **Endpoint URL**. It usually ends in `/v1`.
 4. Enter an **API key** if the server requires one.
-5. Click **Fetch models** and pick a model.
+5. Click **Fetch models** and pick a model. Type in the **Model** list to search it.
 6. Click **Test connection** to verify.
 
 If a reasoning model is slow or times out, turn on **Disable model thinking** if your server supports it, or raise the request timeout.

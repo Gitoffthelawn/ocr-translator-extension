@@ -161,6 +161,9 @@
   "optionsFetchModels": {
     "message": "モデル一覧を取得"
   },
+  "optionsSearchModels": {
+    "message": "モデルを検索"
+  },
   "optionsModelNotFound": {
     "message": "$1（見つかりません）"
   },
@@ -400,6 +403,9 @@
   },
   "languageSearchPlaceholder": {
     "message": "検索…"
+  },
+  "searchNothingFound": {
+    "message": "見つかりませんでした。"
   },
   "languageSearchLabel": {
     "message": "言語を検索"

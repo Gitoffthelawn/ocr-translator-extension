@@ -161,6 +161,9 @@
   "optionsFetchModels": {
     "message": "모델 목록 가져오기"
   },
+  "optionsSearchModels": {
+    "message": "모델 검색"
+  },
   "optionsModelNotFound": {
     "message": "$1(찾을 수 없음)"
   },
@@ -400,6 +403,9 @@
   },
   "languageSearchPlaceholder": {
     "message": "검색…"
+  },
+  "searchNothingFound": {
+    "message": "검색 결과가 없습니다."
   },
   "languageSearchLabel": {
     "message": "언어 검색"

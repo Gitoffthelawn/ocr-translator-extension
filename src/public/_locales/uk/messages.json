@@ -161,6 +161,9 @@
   "optionsFetchModels": {
     "message": "Отримати список моделей"
   },
+  "optionsSearchModels": {
+    "message": "Пошук моделей"
+  },
   "optionsModelNotFound": {
     "message": "$1 (не знайдено)"
   },
@@ -400,6 +403,9 @@
   },
   "languageSearchPlaceholder": {
     "message": "Пошук…"
+  },
+  "searchNothingFound": {
+    "message": "Нічого не знайдено."
   },
   "languageSearchLabel": {
     "message": "Пошук мов"

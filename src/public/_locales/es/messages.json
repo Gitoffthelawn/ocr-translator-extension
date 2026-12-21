@@ -161,6 +161,9 @@
   "optionsFetchModels": {
     "message": "Listar modelos"
   },
+  "optionsSearchModels": {
+    "message": "Buscar modelos"
+  },
   "optionsModelNotFound": {
     "message": "$1 (no encontrado)"
   },
@@ -400,6 +403,9 @@
   },
   "languageSearchPlaceholder": {
     "message": "Buscar…"
+  },
+  "searchNothingFound": {
+    "message": "No se encontró nada."
   },
   "languageSearchLabel": {
     "message": "Buscar idiomas"

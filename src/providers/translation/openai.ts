@@ -356,6 +356,10 @@ async function postChatCompletion(
 
 const MODELS_TIMEOUT_MS = 10_000;
 
+// Some servers list a batch-only copy of a model, such as "name:batch" or
+// "name-batch". Those can't answer chat requests.
+const BATCH_SUFFIX = /[:-]batch$/i;
+
 /**
  * Fetch the model ids the endpoint offers (GET {baseUrl}/models, the OpenAI
  * list format). Used by the options page to fill the model dropdown. Throws a
@@ -409,7 +413,12 @@ export async function fetchAvailableModels(
       ids.add((entry as { id: string }).id);
     }
   }
-  return [...ids].sort((a, b) => a.localeCompare(b));
+  // Without a normal copy in the list, "batch" may just be part of the name.
+  return [...ids]
+    .filter(
+      (id) => !BATCH_SUFFIX.test(id) || !ids.has(id.replace(BATCH_SUFFIX, "")),
+    )
+    .sort((a, b) => a.localeCompare(b));
 }
 
 /**

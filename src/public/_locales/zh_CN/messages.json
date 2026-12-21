@@ -161,6 +161,9 @@
   "optionsFetchModels": {
     "message": "获取模型列表"
   },
+  "optionsSearchModels": {
+    "message": "搜索模型"
+  },
   "optionsModelNotFound": {
     "message": "$1（未找到）"
   },
@@ -400,6 +403,9 @@
   },
   "languageSearchPlaceholder": {
     "message": "搜索…"
+  },
+  "searchNothingFound": {
+    "message": "未找到结果。"
   },
   "languageSearchLabel": {
     "message": "搜索语言"

@@ -183,6 +183,9 @@
     "message": "Fetch models",
     "description": "Button that retrieves the server's list of model names; it does not download models."
   },
+  "optionsSearchModels": {
+    "message": "Search models"
+  },
   "optionsModelNotFound": {
     "message": "$1 (not found)",
     "description": "$1 is the saved model name, missing from the server's model list."
@@ -459,6 +462,10 @@
   },
   "languageSearchPlaceholder": {
     "message": "Search…"
+  },
+  "searchNothingFound": {
+    "message": "Nothing found.",
+    "description": "Shown in a language or model list when the search has no matches."
   },
   "languageSearchLabel": {
     "message": "Search languages"
